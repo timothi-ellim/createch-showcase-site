@@ -1,0 +1,24 @@
+<section id="digital-programme" class="digital-programme wrap" aria-labelledby="digital-programme-title">
+  <div>
+    <p class="eyebrow">Your exhibition guide</p>
+    <h2 id="digital-programme-title">The programme, wherever you are.</h2>
+    <p>Explore the projects and planned artist hours, or enjoy the animated exhibition display.</p>
+  </div>
+  <div class="programme-options">
+    <a class="button lime" href="/programme/">Read the full programme</a>
+    <a class="button outline" href="/display/">Watch the animated programme</a>
+    <a class="offline-link" href="/programme/CreaTech-TV-Programme.zip" download>Download offline TV programme (ZIP)</a>
+    <p class="offline-note">For a laptop or TV: unzip, then open the HTML file in Chrome or Edge. Playback needs no internet; visitors need internet to open the QR link.</p>
+  </div>
+</section>
+
+<style>
+  .digital-programme{scroll-margin-top:8rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-block:2.5rem;border-block:2px solid currentColor;margin-block:2rem}
+  h2{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.08;max-width:18ch;margin:.5rem 0 1rem}
+  p{max-width:55ch;line-height:1.55}
+  .programme-options{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;min-width:0}
+  .programme-options .button{white-space:normal;text-align:left;max-width:100%}
+  .offline-link{font-weight:700;text-decoration:underline;text-underline-offset:.25em;line-height:1.5}
+  .offline-note{font-size:.9rem;margin:0}
+  @media(max-width:700px){.digital-programme{grid-template-columns:1fr;gap:1.5rem}}
+</style>

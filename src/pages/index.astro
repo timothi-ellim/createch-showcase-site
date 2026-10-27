@@ -6,6 +6,7 @@ import EventActions from '../components/EventActions.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ParticipantRoster from '../components/ParticipantRoster.astro';
 import ProgrammePreview from '../components/ProgrammePreview.astro';
+import DigitalProgramme from '../components/DigitalProgramme.astro';
 import ExhibitionWindow from '../components/ExhibitionWindow.astro';
 import EventDescription from '../components/EventDescription.astro';
 import PosterFeature from '../components/PosterFeature.astro';
@@ -72,6 +73,7 @@ const featured = themes
         <a class="button outline" href="/visit/">
           Plan your visit
         </a>
+        <a class="button outline" href="/programme/">Full programme</a>
       </div>
       <a class="hero-news" href="#news-social">
         News & social <span>Read the announcements</span>
@@ -80,6 +82,8 @@ const featured = themes
     </div>
     <ExhibitionWindow />
   </section>
+
+  <DigitalProgramme />
 
   {hasMapPreview && <HomeMap />}
   <div class="wrap">
