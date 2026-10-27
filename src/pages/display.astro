@@ -1,0 +1,275 @@
+---
+import {
+  projects,
+  event,
+  snapshot,
+  isSynthetic,
+  timeLabel,
+} from '../data/catalogue';
+import { snapshotOrigin } from '../lib/project-url';
+import { mediaLicenceMarkup } from '../lib/media-licence';
+import {
+  programmeGroups,
+  programmeEmphasis,
+  spotlightSeconds,
+} from '../lib/programme';
+import '../styles/programme-display.css';
+const programmeUrl = `${snapshotOrigin(snapshot)}/programme/`;
+const groups = programmeGroups(projects);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="createch-revision" content={snapshot.revision} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Exhibition display | {event.series}</title>
+  </head>
+  <body>
+    <h1 class="display-accessible-title">
+      {event.series} exhibition programme
+    </h1>
+    <a class="display-skip" href="/programme/">
+      Read the full programme
+    </a>
+    <main class="display-shell" data-seconds={spotlightSeconds}>
+      <div class="display-stage" aria-label="Exhibition programme slides">
+        {groups.map((group) => (
+          <>
+            <section
+              class="display-slide welcome-slide"
+              data-slide
+              data-label="Welcome"
+              data-duration="10"
+              data-kind="poster"
+            >
+              <div class="kinetic-ribbon" aria-hidden="true">
+                <span>
+                  {event.title} · {event.title} ·{' '}
+                </span>
+                <span>
+                  {event.title} · {event.title} ·{' '}
+                </span>
+              </div>
+              <div class="welcome-copy">
+                <p class="display-series">{event.series}</p>
+                <h2 class="poster-title" aria-label={event.title}>
+                  {event.title.split(' ').map((word) => (
+                    <span
+                      class:list={{
+                        'code-word': word.toLowerCase() === 'code',
+                        'culture-word': word.toLowerCase() === 'culture',
+                      }}
+                    >
+                      {word.toUpperCase()}
+                    </span>
+                  ))}
+                </h2>
+              </div>
+              <div class="welcome-facts">
+                <div>
+                  <strong>{event.venue.name}</strong>
+                  <span>
+                    {event.venue.streetAddress}
+                    <br />
+                    {event.venue.city} {event.venue.postalCode}
+                  </span>
+                </div>
+                <div>{event.dateLabel}</div>
+                <div>{timeLabel}</div>
+              </div>
+              {isSynthetic && (
+                <p class="display-fixture">
+                  Synthetic preview · Not the public programme
+                </p>
+              )}
+            </section>
+            <section
+              class="display-slide overview-slide"
+              data-slide
+              data-duration="6"
+              data-kind="overview"
+              data-label="Explore the exhibition"
+            >
+              <p class="display-series">{event.series}</p>
+              <h2>Discover the exhibition.</h2>
+              <p class="overview-intro">
+                Coming up: {group.map((p) => p.maker).join(' · ')}
+              </p>
+              <div class="overview-grid">
+                {projects.map((p) => (
+                  <figure
+                    data-overview-project={p.id}
+                    class:list={{
+                      'overview-selected': p.id === group[0].id,
+                      'overview-group': group.some((g) => g.id === p.id),
+                    }}
+                  >
+                    {p.media ? (
+                      <img src={p.media.src} alt={p.media.alt} />
+                    ) : (
+                      <div class="overview-text">{p.title}</div>
+                    )}
+                    <figcaption>
+                      <strong>{p.maker}</strong>
+                      <span>{p.title}</span>
+                      {p.media && (
+                        <small>
+                          {p.media.credit}
+                          <Fragment
+                            set:html={mediaLicenceMarkup(p.media.src)}
+                          />
+                        </small>
+                      )}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+            {group.map((project) => (
+              <section
+                class:list={[
+                  'display-slide',
+                  'spotlight-slide',
+                  { 'text-spotlight': !project.media },
+                ]}
+                data-slide
+                data-project={project.id}
+                data-duration="18"
+                data-kind="project"
+                data-label={project.title}
+              >
+                <div class="kinetic-ribbon" aria-hidden="true">
+                  <span>CODE BECOMES {project.theme.toUpperCase()} · </span>
+                  <span>CODE BECOMES {project.theme.toUpperCase()} · </span>
+                </div>
+                <p class="display-series">{event.series}</p>
+                <div class="spotlight-body">
+                  {project.media && (
+                    <figure>
+                      <img
+                        src={project.media.src}
+                        alt={project.media.alt}
+                        loading="eager"
+                      />
+                      <figcaption>
+                        {project.media.credit}
+                        <Fragment
+                          set:html={mediaLicenceMarkup(project.media.src)}
+                        />
+                      </figcaption>
+                    </figure>
+                  )}
+                  <div class="spotlight-copy">
+                    <p class="display-eyebrow">Code becomes {project.theme}</p>
+                    <h2 aria-label={project.title}>
+                      {project.title.split(/(\s+)/).map((word, i) =>
+                        word.trim() ? (
+                          <span class="title-word" data-word={i % 12}>
+                            {word}
+                          </span>
+                        ) : (
+                          word
+                        ),
+                      )}
+                    </h2>
+                    <p class="spotlight-maker">{project.maker}</p>
+                    <p class="spotlight-invitation">
+                      {programmeEmphasis(project.invitation).map((part) =>
+                        part.highlighted ? (
+                          <strong class="spotlight-keyword">{part.text}</strong>
+                        ) : (
+                          part.text
+                        ),
+                      )}
+                    </p>
+                  </div>
+                </div>
+                <p class="display-footer">
+                  {event.venue.name} · {event.dateLabel} · {timeLabel}
+                </p>
+              </section>
+            ))}
+          </>
+        ))}
+      </div>
+      <aside class="display-qr" aria-label="Full programme">
+        <h2 data-scan-cue>
+          <span class="scan-highlight">SCAN &amp;</span>
+          <br />
+          EXPLORE
+        </h2>
+        <p class="scan-benefit">
+          Meet the artists.
+          <br />
+          Discover the projects.
+        </p>
+        <a href={programmeUrl} class="qr-link">
+          <img
+            src="/programme-qr.png"
+            width="492"
+            height="492"
+            alt="Scan to open the full programme"
+          />
+        </a>
+        <a class="display-address" href={programmeUrl}>
+          {new URL(programmeUrl).hostname}
+          <span>/programme/</span>
+        </a>
+        <p class="qr-note">
+          <strong>Open your phone camera</strong>
+          <br />
+          Projects · Timings · Artist information
+        </p>
+        <div class="transition-clock" hidden data-clock>
+          <div class="clock-top">
+            <span class="seconds-badge" data-countdown aria-hidden="true">
+              10
+            </span>
+            <div>
+              <span class="up-next-label">UP NEXT</span>
+              <strong data-up-next></strong>
+            </div>
+          </div>
+          <progress
+            data-progress
+            max="1"
+            value="0"
+            aria-label="Time until next scene"
+          ></progress>
+          <span class="clock-state" data-clock-state>
+            Autoplay
+          </span>
+        </div>
+      </aside>
+    </main>
+    <nav class="display-controls" aria-label="Display controls" hidden>
+      <button type="button" data-display-prev>
+        Previous
+      </button>
+      <button type="button" data-display-pause>
+        Pause
+      </button>
+      <button type="button" data-display-next>
+        Next
+      </button>
+      <button type="button" data-display-home>
+        Welcome
+      </button>
+      <button type="button" data-display-fullscreen>
+        Fullscreen
+      </button>
+      <a href="/programme/">Phone programme</a>
+      <span data-display-status role="status"></span>
+    </nav>
+    <noscript>
+      <p class="display-noscript">
+        Automatic playback needs JavaScript. All programme slides are shown
+        below, or <a href="/programme/">read the full programme</a>.
+      </p>
+    </noscript>
+    <script src="../scripts/programme-display.ts"></script>
+  </body>
+</html>

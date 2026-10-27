@@ -2,12 +2,15 @@
 import ArrowIcon from '../components/ArrowIcon.astro';
 import Layout from '../layouts/Layout.astro';
 import EventFacts from '../components/EventFacts.astro';
+import ProjectMedia from '../components/ProjectMedia.astro';
 import { projects, isSynthetic } from '../data/catalogue';
 import { hoursLabel } from '../lib/presence';
 // Existing approved schedule text is authoritative. Do not infer clock times,
 // rooms, ordering or a live NOW state from free-form participant descriptions.
 const scheduled = projects.filter((project) => project.schedule);
-const present = projects.filter((project) => project.invigilationWindows?.length);
+const present = projects.filter(
+  (project) => project.invigilationWindows?.length,
+);
 const rooms = [
   ...new Set(
     scheduled.flatMap((project) => (project.room ? [project.room] : [])),
@@ -16,26 +19,100 @@ const rooms = [
 ---
 
 <Layout title="Programme">
-  <div class="programme-heading" data-living-region data-living-tone="dark">
+  <div class="programme-heading">
     <div class="wrap section">
       <p class="eyebrow">
         {'{'} On the day {'}'}
       </p>
-      <h1>
-        Programme.
-      </h1>
+      <h1>Programme.</h1>
       <EventFacts />
+      <p class="programme-intro">
+        Your guide to the exhibition. Explore the work, meet the participants
+        and plan your visit.
+      </p>
+      <nav class="programme-jumps" aria-label="Programme sections">
+        <a href="#projects">Explore projects</a>
+        <a href="#timings">Timings & booth hours</a>
+        <a href="/explore/?mode=map">Proposed map</a>
+      </nav>
     </div>
   </div>
   <div class="wrap section">
-    {present.length > 0 && <section aria-labelledby="meet-artists"><p class="eyebrow">Planned booth hours</p><h2 id="meet-artists">Meet the participants</h2><p>These are the times participants plan to be at their booths. All times are UK time and may change.</p><ul class="programme-list artist-programme">{present.map(project => <li><p class="programme-time">{hoursLabel(project.invigilationWindows!)}</p><div><h3><a href={`/projects/${project.slug}/`}>{project.title} <ArrowIcon /></a></h3><p>{project.maker}</p></div></li>)}</ul></section>}
+    <section
+      id="projects"
+      class="programme-directory"
+      aria-labelledby="programme-projects-title"
+    >
+      <p class="eyebrow">The exhibition</p>
+      <h2 id="programme-projects-title">Explore every project.</h2>
+      <p>
+        Choose a project for the full description, images and visitor
+        information.
+      </p>
+      <div class="programme-projects">
+        {projects.map((project) => (
+          <article>
+            <ProjectMedia project={project} linkToProject />
+            <div class="programme-project-copy">
+              <p class="eyebrow">Code becomes {project.theme}</p>
+              <h3>
+                <a href={`/projects/${project.slug}/`}>{project.title}</a>
+              </h3>
+              <p class="programme-maker">{project.maker}</p>
+              <p>{project.invitation}</p>
+              {project.invigilationWindows?.length ? (
+                <p class="programme-booth">
+                  Planned booth hours: {hoursLabel(project.invigilationWindows)}
+                </p>
+              ) : (
+                <p class="programme-booth">Booth hours not listed.</p>
+              )}
+              <a class="text-link" href={`/projects/${project.slug}/`}>
+                Explore this project <ArrowIcon />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <div id="timings" class="programme-timings">
+      <h2>Timings & booth hours.</h2>
+      <p>
+        Planned booth hours are opportunities to meet participants, not
+        scheduled talks or performances.
+      </p>
+    </div>
+    {present.length > 0 && (
+      <section aria-labelledby="meet-artists">
+        <p class="eyebrow">Planned booth hours</p>
+        <h2 id="meet-artists">Meet the participants</h2>
+        <p>
+          These are the times participants plan to be at their booths. All times
+          are UK time and may change.
+        </p>
+        <ul class="programme-list artist-programme">
+          {present.map((project) => (
+            <li>
+              <p class="programme-time">
+                {hoursLabel(project.invigilationWindows!)}
+              </p>
+              <div>
+                <h3>
+                  <a href={`/projects/${project.slug}/`}>
+                    {project.title} <ArrowIcon />
+                  </a>
+                </h3>
+                <p>{project.maker}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     {scheduled.length ? (
       <>
         <h2>{isSynthetic ? 'Sample programme' : 'Project timings'}</h2>
-        <p>
-          All times are UK time.
-          Saving a project is not a reservation.
-        </p>
+        <p>All times are UK time. Saving a project is not a reservation.</p>
         {rooms.length > 1 && (
           <label class="programme-room" hidden>
             Filter by location
@@ -53,7 +130,9 @@ const rooms = [
               <p class="programme-time">{project.schedule}</p>
               <div>
                 <h3>
-                  <a href={`/projects/${project.slug}/`}>{project.title} <ArrowIcon /></a>
+                  <a href={`/projects/${project.slug}/`}>
+                    {project.title} <ArrowIcon />
+                  </a>
                 </h3>
                 <p>{project.maker}</p>
                 <p class="small">
@@ -84,10 +163,15 @@ const rooms = [
         </span>
         <div>
           <p class="eyebrow">Programme updates</p>
-          <h2>{present.length ? 'More details to follow.' : 'Programme details to follow.'}</h2>
+          <h2>
+            {present.length
+              ? 'More details to follow.'
+              : 'Programme details to follow.'}
+          </h2>
           <p>
-            We will add further programme details when confirmed.
-            Explore proposed project locations on the <a href="/explore/?mode=map">map</a>.
+            We will add further programme details when confirmed. Explore
+            proposed project locations on the{' '}
+            <a href="/explore/?mode=map">map</a>.
           </p>
           <div class="actions">
             <a class="button dark" href="/explore/">
@@ -122,3 +206,112 @@ const rooms = [
     });
   }
 </script>
+<style>
+  .programme-intro {
+    max-width: 45rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+  .programme-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .programme-jumps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .programme-jumps a:first-child {
+    background: #fff400;
+    color: #111;
+    border-color: #fff400;
+  }
+  .programme-jumps a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  .programme-directory,
+  .programme-timings {
+    scroll-margin-top: 7rem;
+  }
+  .programme-directory {
+    padding-bottom: 4rem;
+  }
+  .programme-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .programme-projects article {
+    min-width: 0;
+    border-top: 2px solid #222;
+    padding-top: 1.5rem;
+  }
+  .programme-project-copy {
+    padding: 1.2rem 0;
+  }
+  .programme-project-copy h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    margin: 0.5rem 0;
+  }
+  .programme-project-copy p {
+    line-height: 1.55;
+  }
+  .programme-maker {
+    font-weight: 700;
+  }
+  .programme-booth {
+    font-size: 0.95rem;
+    border-left: 3px solid #1010ff;
+    padding-left: 0.75rem;
+  }
+  .programme-projects :global(.project-media) {
+    height: 280px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .programme-projects :global(.project-figure) {
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+  .programme-projects :global(figcaption) {
+    overflow-wrap: anywhere;
+  }
+  .programme-projects :global(.project-media img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .programme-timings {
+    padding-top: 2rem;
+    border-top: 2px solid #222;
+  }
+  @media (max-width: 650px) {
+    .programme-projects {
+      grid-template-columns: 1fr;
+    }
+    .programme-projects :global(.project-media) {
+      height: auto;
+      min-height: 180px;
+      max-height: 360px;
+    }
+    .programme-projects :global(.project-media img) {
+      max-height: 360px;
+    }
+    .programme-jumps {
+      flex-direction: column;
+    }
+  }
+</style>
