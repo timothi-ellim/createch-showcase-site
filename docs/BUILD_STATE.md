@@ -1,5 +1,55 @@
 # Build state
 
+## Homepage and retrospective verified live — 6 December 2026
+
+Published https://createch-showcase.pages.dev/ and /retrospective/ under the user's
+explicit approval. Release 44 is `Verified live · Last verified release` in the
+organiser UI. Approved application source: b663d68e87de0744d6f4e25ed611603f79ce6669.
+Manifest: 874698d0a8d2d6c44635fb0bd90a376884bd03eab1cde802427a778e0423afdd.
+Release: a78321b2-281c-4292-bed4-4d4336af7fc4.
+Publication job: 4e417195-bd40-420e-8b13-dbc30c78cf7f.
+Successful GitHub run: https://github.com/timothi-ellim/createch-showcase-site/actions/runs/47714529010
+Canonical content revision: 15b3bcd923b835d7741fbebb4e500085d8c4cb193bf279a56271fcad976f3b4c.
+
+The existing release worker verified candidate, immutable deployment and canonical
+file bytes before recording the live receipt. Release 44 preserves the complete
+already-approved Release 43 content (including its newer approved Social XR revision);
+only releaseId and application source differ between those manifests. Twelve
+projects, approved media, hours, event facts and exclusions were retained.
+
+Live validation after deployment:
+- Direct Node HTTP assertions passed for home, retrospective, programme, event
+  details, reminders, sitemap and content-revision (all 200).
+- Home and retrospective have canonical public URLs, no local-preview/noindex
+  markers, ended-event text, the 43-attendee total, DMU attribution and both reels.
+- All five gallery image assets returned image responses; Chrome rendered/decoded
+  all five and the homepage group photo. Both Instagram frames rendered the public
+  LCB Depot posts and Play controls within the live page; playback not claimed.
+- Public CSP allows the Instagram frames, the retrospective is in the sitemap,
+  and reminder signup is closed with no rendered form. Parent-page console errors
+  were empty in the observed live browser session.
+- Desktop live page had no horizontal overflow. An attempted browser viewport
+  override did not affect the observed tab (still 1707px); no new live mobile claim.
+  The earlier local 320/390/768/1440 responsive checks remain the narrow-layout evidence.
+- Existing case-study ZIP SHA-256 remains
+  9737149a571d6a61a86fc3eed4dfbc40ed0e757bed0420eb5d8c512265934d30.
+  No case-study package files were edited.
+
+Recovery retained the existing approval and security gates. Automatic dispatch
+was unavailable, so the exact queued job was started using GitHub workflow_dispatch.
+First run 47714241095 failed candidate verification because the existing Cloudflare
+verifier service token had expired. Refreshed that token for its existing 720-hour
+period, with the same client identity, secret, duration and application associations;
+new expiry 5 January 2027 at 23:09 UTC. No permissions or Access policies were expanded.
+The same release was retried through the organiser UI, then manually dispatched.
+The general automatic-dispatch credential was not changed; future dispatch repair
+is a separate maintenance task. Publication itself is complete.
+
+Evidence in the private workspace: .build-candidates/retrospective-20261206/evidence/live-http.json.
+No remaining publication task for this batch. Source changes and 24 focused tests
+are recorded in the preparation milestone below; final follow-up is documentation only.
+
+
 ## Showcase retrospective release prepared — 6 December 2026
 
 Explicit organiser approval received to publish the completed-event homepage and
