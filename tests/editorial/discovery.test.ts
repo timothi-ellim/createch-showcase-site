@@ -10,6 +10,7 @@ import { event, themes, fixture } from './helpers.ts';
 import { freezeSnapshot, readSnapshot } from '../../src/lib/content-schema.ts';
 import {
   eventDateTime,
+  eventSummary,
   eventStructuredData,
   jsonLd,
 } from '../../src/lib/discovery.ts';
@@ -36,7 +37,8 @@ test('event copy keeps historical snapshots readable and uses London offsets, wi
     ...event,
     publicSiteUrl: 'https://discovery.example.invalid/',
   })!;
-  assert.equal(data.description, event.description);
+  assert.equal(data.description, eventSummary(event));
+  assert.equal(Object.hasOwn(data, "eventStatus"), false);
   assert.equal(data.location.address.postalCode, 'LE1 6RN');
   for (const key of ['offers', 'isAccessibleForFree', 'performer', 'organizer'])
     assert.equal(Object.hasOwn(data, key), false);
@@ -131,23 +133,24 @@ test(
     );
     assert.equal(structured.startDate, '2026-10-28T11:00:00+00:00');
     assert.equal(structured.endDate, '2026-10-28T16:00:00+00:00');
-    assert.equal(structured.description, event.description);
-    assert.match(home, /Explore research/);
-    assert.match(home, /mailto:\?subject=/);
-    for (const destination of [
-      'wa.me/',
-      'www.facebook.com/sharer/sharer.php',
-      'www.linkedin.com/sharing/share-offsite/',
-    ])
-      assert.ok(home.includes(destination));
+    assert.equal(structured.description, eventSummary(event));
+    assert.equal(Object.hasOwn(structured, "eventStatus"), false);
+    assert.match(home, /The showcase has concluded/);
+    assert.match(home, /href="\/retrospective\/"/);
+    assert.match(home, /www.instagram.com\/reel\/DfZ15-SO2JG\/embed\//);
+    assert.match(home, /www.dmu.ac.uk\/about-dmu\/news/);
+    assert.doesNotMatch(home, /Get email reminders|Plan your visit/);
+    const reminders = await readFile(join(site, 'reminders/index.html'), 'utf8');
+    assert.doesNotMatch(reminders, /action="\/api\/reminders\/subscribe"/);
+    assert.match(reminders, /signup has closed/);
     const descriptions = new Set<string>();
-    for (const path of ['', 'about/', 'explore/', 'visit/', 'programme/']) {
+    for (const path of ['', 'about/', 'explore/', 'visit/', 'programme/', 'retrospective/']) {
       const html = await readFile(join(site, path, 'index.html'), 'utf8');
       assert.doesNotMatch(html, /noindex/);
       descriptions.add(html.match(/name="description" content="([^"]+)"/)![1]);
       if (path) assert.doesNotMatch(html, /application\/ld\+json/);
     }
-    assert.equal(descriptions.size, 5);
+    assert.equal(descriptions.size, 6);
     for (const path of ['my-visit/index.html', '404.html']) {
       assert.match(
         await readFile(join(site, path), 'utf8'),
@@ -215,13 +218,15 @@ test(
       headers,
       /\/organiser\/\*[\s\S]*X-Robots-Tag: noindex, nofollow/,
     );
+    assert.match(headers, /frame-src https:\/\/www.instagram.com/);
+    assert.doesNotMatch(headers.split('/participant/*')[1].split('/organiser/*')[0], /frame-src/);
     const robots = await readFile(join(site, 'robots.txt'), 'utf8');
     assert.match(
       robots,
       /Allow: \/\nSitemap: https:\/\/discovery\.example\.invalid\/sitemap.xml/,
     );
     const sitemap = await readFile(join(site, 'sitemap.xml'), 'utf8');
-    for (const path of ['about', 'explore', 'visit', 'programme', 'sharing'])
+    for (const path of ['about', 'explore', 'visit', 'programme', 'sharing', 'retrospective'])
       assert.ok(sitemap.includes(`https://discovery.example.invalid/${path}/`));
     assert.doesNotMatch(
       sitemap,

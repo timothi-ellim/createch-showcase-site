@@ -18,7 +18,7 @@ const rooms = [
 ];
 ---
 
-<Layout title="Programme">
+<Layout title="Programme archive">
   <div class="programme-heading">
     <div class="wrap section">
       <p class="eyebrow">
@@ -27,8 +27,8 @@ const rooms = [
       <h1>Programme.</h1>
       <EventFacts />
       <p class="programme-intro">
-        Your guide to the exhibition. Explore the work, meet the participants
-        and plan your visit.
+        The original programme from the completed showcase. Explore the work
+        and its makers; all timings below are historical.
       </p>
       <nav class="programme-jumps" aria-label="Programme sections">
         <a href="#projects">Explore projects</a>
@@ -87,8 +87,8 @@ const rooms = [
         <p class="eyebrow">Planned booth hours</p>
         <h2 id="meet-artists">Meet the participants</h2>
         <p>
-          These are the times participants plan to be at their booths. All times
-          are UK time and may change.
+          These were the planned booth hours published for the event. They are
+          retained as part of the archive, not as current availability.
         </p>
         <ul class="programme-list artist-programme">
           {present.map((project) => (
@@ -178,7 +178,7 @@ const rooms = [
               Explore the showcase <ArrowIcon />
             </a>
             <a class="text-link" href="/visit/">
-              Plan your visit <ArrowIcon />
+              Event details <ArrowIcon />
             </a>
           </div>
         </div>

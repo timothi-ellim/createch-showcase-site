@@ -5,21 +5,20 @@ import EventFacts from '../components/EventFacts.astro';
 import EventActions from '../components/EventActions.astro';
 import EventLinks from '../components/EventLinks.astro';
 import MapInvitation from '../components/MapInvitation.astro';
-import FacilitiesList from '../components/FacilitiesList.astro';
 import { event, directionsUrl } from '../data/catalogue';
 ---
 
-<Layout title="Plan your visit">
+<Layout title="Event details archive">
   <div class="wrap section">
-    <p class="eyebrow">Visitor information</p>
-    <h1>Plan your visit.</h1>
-    <p class="lead">Find the venue and check what you need before travelling.</p>
+    <p class="eyebrow">Event archive</p>
+    <h1>The event & venue.</h1>
+    <p class="lead">The showcase has finished. These details record where and when it took place.</p>
     <div class="visit-grid">
       <section class="reading-panel">
         <h2>When & where</h2>
         <EventFacts />
         <a class="button lime" href={directionsUrl}>
-          Get directions{' '}
+          View the venue on Maps{' '}
           <span aria-hidden="true">
             <ArrowIcon />
           </span>
@@ -46,44 +45,10 @@ import { event, directionsUrl } from '../data/catalogue';
     <MapInvitation />
     <EventActions />
     <section class="visit-details">
-      <h2>Know before you go.</h2>
-      <p>
-        Please check back before travelling for the latest booking, arrival and
-        access information.
-      </p>
-      <details open>
-        <summary>Arrival & registration</summary>
-        <p>{event.arrivalInformation ?? 'Arrival guidance is coming soon.'}</p>
-        <p>
-          {event.registrationPolicy ??
-            'Booking policy information is coming soon.'}
-        </p>
-        {event.visitorRegistrationUrl && (
-          <a class="text-link" href={event.visitorRegistrationUrl}>
-            Registration information <ArrowIcon />
-          </a>
-        )}
-      </details>
-      <details open>
-        <summary>Accessibility & sensory information</summary>
-        <h3>Toilets at Canopy</h3>
-        <FacilitiesList />
-        <p>
-          {event.confirmedVenueAccessInformation ??
-            'Venue access guidance is coming soon.'}
-        </p>
-      </details>
-      <details>
-        <summary>Programme & finding projects</summary>
-        <p>
-          Explore proposed project locations on the <a href="/explore/?mode=map">map</a>.
-          See the <a href="/programme/">Programme page</a> for published times to meet
-          participants at their booths. Locations and hours may change.
-        </p>
-        <p>
-          Image, World and Relation are themes. They do not identify rooms.
-        </p>
-      </details>
+      <h2>Looking back.</h2>
+      <p>Visitor arrangements and booth hours applied to the completed event.
+        Read the <a href="/retrospective/">retrospective</a> or revisit the
+        <a href="/programme/">archived programme</a>.</p>
       <details>
         <summary>Contact the organiser</summary>
         {event.publicContact ? (

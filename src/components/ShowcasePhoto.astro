@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { retrospectivePhotos } from '../data/retrospective-photos';
+import { retrospective } from '../data/retrospective';
+interface Props { index?: number; eager?: boolean; }
+const { index = 0, eager = false } = Astro.props;
+const photo = retrospectivePhotos[index];
+---
+<figure class="showcase-photo">
+  <Image src={photo.image} alt={photo.alt} format="webp" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <figcaption>
+    <span>{photo.caption}</span>
+    <a href={retrospective.dmu.href}>Image source: DMU News</a>
+  </figcaption>
+</figure>
+<style>
+  .showcase-photo { margin: 0; min-width: 0; align-self: center; }
+  img { display: block; width: 100%; height: auto; border: 1px solid currentColor; }
+  figcaption { display: grid; gap: 6px; font-size: .85rem; line-height: 1.6; padding-block: 14px; }
+  a { color: inherit; text-underline-offset: 4px; }
+</style>

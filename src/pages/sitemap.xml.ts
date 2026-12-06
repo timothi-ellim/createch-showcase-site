@@ -7,6 +7,7 @@ export function GET() {
     '/explore/',
     '/programme/',
     '/about/',
+    '/retrospective/',
     '/poster/',
     '/visit/',
     '/sharing/',

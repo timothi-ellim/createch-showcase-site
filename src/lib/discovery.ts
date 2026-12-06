@@ -1,5 +1,6 @@
 import type { PublicSnapshot, PublicProject } from './content-schema.ts';
 import { zonedInstant } from './event-time.ts';
+import { retrospective } from '../data/retrospective.ts';
 import { eventLinks } from '../data/event-links.ts';
 
 type Event = PublicSnapshot['event'];
@@ -33,9 +34,19 @@ export function eventIntroduction(event: Event): string {
   );
 }
 export function eventSummary(event: Event): string {
+  if (retrospective.completed) return `Looking back at ${event.series}, held on ${event.dateLabel} at ${event.venue.name}, ${event.venue.city}: ${retrospective.attendees} attendees and a day of creative and intellectual exchange.`;
   return `${event.shortDescription ?? eventIntroduction(event)} ${event.dateLabel}, ${event.startTime}–${event.endTime} (UK time).`;
 }
 export function pageDescription(event: Event, path: string): string {
+  if (retrospective.completed) {
+    const archive: Record<string, string> = {
+      '/explore/': `Explore the project archive from ${event.series}, held at ${event.venue.name}, ${event.venue.city}.`,
+      '/visit/': `Historical event details for ${event.series}, held on ${event.dateLabel} at ${event.venue.name}, ${event.venue.city}. The showcase has concluded.`,
+      '/programme/': `The archived programme from ${event.series}. All timings refer to the completed event.`,
+      '/my-visit/': `Your saved projects from the ${event.series} archive, stored in this browser.`,
+    };
+    if (archive[path]) return archive[path];
+  }
   const descriptions: Record<string, string> = {
     '/explore/': `Explore the projects and researchers taking part in ${event.series} at ${event.venue.name}, ${event.venue.city}. Find work to save for your visit.`,
     '/about/': `About ${event.series}: ${event.shortDescription ?? eventIntroduction(event)}`,
@@ -64,10 +75,11 @@ export function eventStructuredData(event: Event) {
     url,
     sameAs: [eventLinks.canopy.href],
     name: `${event.title} — ${event.series}`,
-    description: event.description ?? eventSummary(event),
+    description: retrospective.completed ? eventSummary(event) : event.description ?? eventSummary(event),
     startDate: eventDateTime(event, event.startTime),
     endDate: eventDateTime(event, event.endTime),
-    eventStatus: 'https://schema.org/EventScheduled',
+    // Schema.org has no EventCompleted value. Historical start/end dates are authoritative.
+    ...(!retrospective.completed ? { eventStatus: 'https://schema.org/EventScheduled' } : {}),
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     image: [new URL(socialImagePath(), url).href],
     location: {

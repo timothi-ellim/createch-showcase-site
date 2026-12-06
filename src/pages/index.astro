@@ -2,13 +2,12 @@
 import ArrowIcon from '../components/ArrowIcon.astro';
 import Layout from '../layouts/Layout.astro';
 import EventFacts from '../components/EventFacts.astro';
-import EventActions from '../components/EventActions.astro';
+import RetrospectiveSummary from '../components/RetrospectiveSummary.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ParticipantRoster from '../components/ParticipantRoster.astro';
 import ProgrammePreview from '../components/ProgrammePreview.astro';
 import DigitalProgramme from '../components/DigitalProgramme.astro';
-import ExhibitionWindow from '../components/ExhibitionWindow.astro';
-import EventDescription from '../components/EventDescription.astro';
+import ShowcasePhoto from '../components/ShowcasePhoto.astro';
 import PosterFeature from '../components/PosterFeature.astro';
 import InteractiveSketch from '../components/InteractiveSketch.astro';
 import HomeMap from '../components/HomeMap.astro';
@@ -16,6 +15,8 @@ import EventSupporters from '../components/EventSupporters.astro';
 import NewsSocial from '../components/NewsSocial.astro';
 import MotionMark from '../components/MotionMark.astro';
 import MotionBackdrop from '../components/MotionBackdrop.astro';
+import ProgrammeHeroMotion from '../components/ProgrammeHeroMotion.astro';
+import '../styles/programme-hero.css';
 import '../styles/home-motion.css';
 import { hasMapPreview } from '../data/exhibition-map';
 import { event, projects, themes, isSynthetic } from '../data/catalogue';
@@ -27,8 +28,8 @@ const featured = themes
 ---
 
 <Layout showLogos={false}>
-  <section class="hero wrap poster-grid motion-field" data-motion-field>
-    <MotionBackdrop />
+  <section class="hero wrap poster-grid motion-field" data-motion-field data-programme-hero>
+    <ProgrammeHeroMotion />
     <div class="hero-copy">
       <p class="eyebrow">
         {event.series}
@@ -59,62 +60,29 @@ const featured = themes
         ))}
       </h1>
       <p class="hero-intro">
-        Explore art and creative technology at Canopy. Meet the doctoral
-        researchers from De Montfort University behind the work.
+        Our first showcase has concluded. Thank you to everyone who explored
+        the work, met the researchers and made it a day of creative exchange.
       </p>
       <EventFacts />
+      <p class="programme-callout">The exhibition is over. The ideas continue.</p>
       <div class="actions">
-        <a class="button lime" href="/explore/">
-          Explore the projects
-          <span aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </a>
-        <a class="button outline" href="/visit/">
-          Plan your visit
-        </a>
-        <a class="button outline" href="/programme/">Full programme</a>
+        <a class="button lime" href="/retrospective/">Look back at the showcase <span aria-hidden="true"><ArrowIcon /></span></a>
+        <a class="button outline" href="/explore/">Explore the project archive</a>
       </div>
       <a class="hero-news" href="#news-social">
-        News & social <span>Read the announcements</span>
+        Coverage & films <span>See the showcase in the news</span>
         <span aria-hidden="true">↓</span>
       </a>
     </div>
-    <ExhibitionWindow />
+    <ShowcasePhoto eager />
   </section>
 
+  <RetrospectiveSummary />
+  <NewsSocial />
   <DigitalProgramme />
 
   {hasMapPreview && <HomeMap />}
-  <div class="wrap">
-    <EventActions />
-  </div>
-  {event.description && (
-    <section
-      class="light-section home-about"
-      aria-labelledby="event-description-heading"
-    >
-      <div class="wrap section event-overview">
-        <div class="event-overview-heading">
-          <div class="event-overview-intro">
-            <p class="eyebrow">About the exhibition</p>
-            <h2 id="event-description-heading">
-              Explore research <em>in progress.</em>
-            </h2>
-            <p class="home-about-note">Try the work. Ask questions.</p>
-            <a class="text-link" href="/about/">
-              More about the showcase{' '}
-              <span aria-hidden="true">
-                <ArrowIcon />
-              </span>
-            </a>
-          </div>
-        </div>
-        <EventDescription />
-      </div>
-    </section>
-  )}
-  <NewsSocial />
+
   <EventSupporters />
   <nav class="welcome-paths wrap" aria-label="Start exploring the showcase">
     <a href="/explore/">
@@ -123,7 +91,7 @@ const featured = themes
       </span>
       <span>
         <strong>Browse the projects</strong>
-        <span>Find work you would like to see.</span>
+        <span>Revisit the work shared at the showcase.</span>
       </span>
       <span class="path-arrow" aria-hidden="true">
         <ArrowIcon />
@@ -141,13 +109,13 @@ const featured = themes
         ↓
       </span>
     </a>
-    <a href="/visit/">
+    <a href="/retrospective/">
       <span class="path-number" aria-hidden="true">
         03
       </span>
       <span>
-        <strong>Plan your visit</strong>
-        <span>Find the venue and plan your visit.</span>
+        <strong>Look back at the day</strong>
+        <span>Read the retrospective and see the coverage.</span>
       </span>
       <span class="path-arrow" aria-hidden="true">
         <ArrowIcon />
@@ -249,17 +217,17 @@ const featured = themes
     <div class="visit-banner wrap section">
       <div>
         <p class="eyebrow">
-          {'{'} See you there {'}'}
+          {'{'} Thank you for joining us {'}'}
         </p>
         <h2>
-          Join us at
+          A first showcase at
           <br />
           <em>{event.venue.name}.</em>
         </h2>
         <EventFacts />
       </div>
-      <a class="button dark" href="/visit/">
-        Plan your visit{' '}
+      <a class="button dark" href="/retrospective/">
+        Read the retrospective{' '}
         <span aria-hidden="true">
           <ArrowIcon />
         </span>

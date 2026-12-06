@@ -1,4 +1,5 @@
 ---
+import { retrospective } from '../data/retrospective';
 import Layout from '../layouts/Layout.astro';
 import CalendarLinks from '../components/CalendarLinks.astro';
 import { event, isPreview } from '../data/catalogue';
@@ -12,10 +13,15 @@ const schedule = reminderSchedule(event);
 ---
 
 <Layout
-  title="Get email reminders"
-  description="Get showcase reminders and essential event updates by email, or add the date to your calendar."
+  title={retrospective.completed ? "Showcase concluded" : "Get email reminders"}
+  description={retrospective.completed ? "The showcase has finished. Read the retrospective and explore the project archive." : "Get showcase reminders and essential event updates by email."}
 >
-  <div class="wrap">
+  {retrospective.completed ? (
+    <div class="wrap section"><h1>The showcase has concluded.</h1>
+      <p class="lead">Email reminder signup has closed for this event.</p>
+      <a class="button lime" href="/retrospective/">Read the retrospective</a>
+    </div>
+  ) : (<div class="wrap">
     <section class="reminder-page" aria-labelledby="reminder-title" data-living-region>
       {preview && (
         <p class="reminder-local-note">
@@ -191,7 +197,7 @@ const schedule = reminderSchedule(event);
         </aside>
       </div>
     </section>
-  </div>
+  </div>)}
 </Layout>
 <script>
   import '../scripts/reminder-signup';

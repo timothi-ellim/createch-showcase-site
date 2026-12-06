@@ -1,0 +1,40 @@
+<div class="programme-motion" aria-hidden="true">
+  <div class="programme-motion-depth">
+    <div class="programme-orbit"><img src="/programme/hero-orbits.webp" alt="" width="1536" height="1024" /></div>
+    <div class="programme-outline"><span>IMAGE</span><span>WORLD</span><span>RELATION</span></div>
+    <div class="programme-marquee">PROGRAMME</div>
+  </div>
+</div>
+<script>
+  import { canMove } from '../lib/motion/preferences';
+  const hero = document.querySelector<HTMLElement>('[data-programme-hero]');
+  if (hero) {
+    let frame = 0;
+    let visible = true;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      hero.style.removeProperty('--banner-x');
+      hero.style.removeProperty('--banner-y');
+    };
+    const sync = () => {
+      hero.dataset.bannerMoving = String(visible && canMove());
+      if (!canMove() || !visible) reset();
+    };
+    hero.addEventListener('pointermove', (event) => {
+      if (!canMove() || !visible || event.pointerType === 'touch') return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.setProperty('--banner-x', `${((event.clientX - rect.left) / rect.width - .5) * 28}px`);
+        hero.style.setProperty('--banner-y', `${((event.clientY - rect.top) / rect.height - .5) * 18}px`);
+      });
+    });
+    hero.addEventListener('pointerleave', reset);
+    document.addEventListener('createch:motion-policy', sync);
+    document.addEventListener('visibilitychange', sync);
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', sync);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
+    sync();
+  }
+</script>

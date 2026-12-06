@@ -1,5 +1,36 @@
 # Build state
 
+## Showcase retrospective release prepared — 6 December 2026
+
+Explicit organiser approval received to publish the completed-event homepage and
+retrospective. Prepared against production source 613a27f, preserving the live
+Analytics consent, sharing pack, project sharing shortcut and release approval gates.
+The release changes archive copy/navigation/metadata, closes reminder signup UI,
+adds `/retrospective/`, five organiser-approved DMU News images with linked source
+attribution, and two public Instagram embeds. The parent CSP permits Instagram
+frames on public pages while retaining the private workspace policy.
+
+Changed areas: homepage, retrospective components/data/assets, shared layout and
+navigation, programme/event detail and saved-project pages, discovery/sitemap,
+project historical labels and focused discovery tests. The reviewed homepage
+includes ProgrammeHeroMotion and its decorative asset/style. No participant record,
+private logistics, credentials, dependency or case-study package changes.
+
+Validation in isolated release checkout with bundled Node 24.22.1:
+- `node node_modules/astro/bin/astro.mjs check`: 263 files, zero errors/warnings/hints.
+  First attempt overlapped the production test build and hit Windows Vite EPERM;
+  the sequential rerun passed.
+- `node --test tests/editorial/discovery.test.ts tests/editorial/project-reading.test.ts tests/editorial/home-interactions.test.ts tests/editorial/motion-preferences.test.ts`: 15 passed, including production build with synthetic .invalid origin.
+- `node --test tests/editorial/google-analytics.test.ts tests/editorial/sharing-pack.test.ts`: 9 passed.
+- Dependency installation retained the existing lockfile; the system npm shim
+  emitted Node 22.12 engine warnings, so all checks/builds used bundled Node 24.
+
+Deployment pending: register tested source and approve the exact manifest through
+the organiser UI, then require candidate and canonical verification. Release 42 is
+the last verified receipt; Release 43 is already queued with a newer approved Social
+XR revision. Preserve that already-approved revision when preparing this release.
+
+
 ## Approved sharing release prepared — 12 October 2026
 
 The user approved publication of the search titles, sharing buttons and sharing

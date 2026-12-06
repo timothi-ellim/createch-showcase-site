@@ -1,0 +1,78 @@
+---
+import ShowcasePhoto from '../components/ShowcasePhoto.astro';
+import { retrospectivePhotos } from '../data/retrospective-photos';
+import Layout from '../layouts/Layout.astro';
+import ShowcaseCoverage from '../components/ShowcaseCoverage.astro';
+import EventFacts from '../components/EventFacts.astro';
+import { event } from '../data/catalogue';
+import { retrospective } from '../data/retrospective';
+---
+<Layout title="Looking back at the first showcase" description={`A successful first CreaTech Showcase: ${retrospective.attendees} attendees, twelve research projects and a day of creative and intellectual exchange at Canopy, Leicester.`}>
+  <article class="retrospective-page">
+    <header class="wrap section">
+      <p class="eyebrow">{event.series} · retrospective</p>
+      <h1>A first showcase<br /><em>full of conversation.</em></h1>
+      <p class="lead">{retrospective.summary}</p>
+      <EventFacts />
+      <a class="text-link" href="#coverage">See the coverage ↓</a>
+    </header>
+    <div class="light-section">
+      <div class="wrap section retrospective-reading">
+        <div class="retrospective-stat">
+          <strong>{retrospective.attendees}</strong>
+          <span>attendees in total</span>
+          <p>Academics and local artists.<br />Attendance reported by the organisers.</p>
+        </div>
+        <div class="retrospective-prose">
+          <h2>A successful beginning.</h2>
+          <p>The inaugural {event.title} took place on {event.dateLabel} at {event.venue.name} in {event.venue.city}. It brought together twelve research projects and an audience that included academics from De Montfort University and the University of Leicester, alongside local artists.</p>
+          <p>Held on a weekday and directed towards an academic audience, the showcase gave visitors time to explore the works and talk with the postgraduate researchers behind them. The organisers reported creative and intellectual discussions throughout the day.</p>
+          <p>For this first showcase, that depth of engagement was a defining success: people spent time with the research, asked questions and exchanged ideas with its makers.</p>
+          <h2>Research experienced together.</h2>
+          <p>Across Image, World and Relation, the exhibition brought creative practice into conversation with emerging technology. Visitors encountered work spanning artificial intelligence, immersive media, digital fashion, performance and cultural heritage.</p>
+          <p><a href={retrospective.dmu.href}>DMU’s report on the exhibition</a> describes hands-on encounters and opportunities to speak directly with researchers. The project pages and programme remain available here as a record of the work shared.</p>
+          <a class="button dark" href="/explore/">Explore the project archive</a>
+          <h2>Thank you for being part of it.</h2>
+          <p>Thank you to the researchers who shared their work, everyone who joined the conversations, and the LCB and Canopy teams for supporting this first event.</p>
+          <p>The organising team hopes to build on this beginning with another showcase, extending academic and industry outreach. A future edition has not yet been announced.</p>
+        </div>
+      </div>
+    </div>
+    <section class="wrap section retrospective-gallery" aria-labelledby="gallery-title">
+      <p class="eyebrow">From DMU’s coverage</p>
+      <h2 id="gallery-title">Moments from the showcase.</h2>
+      <div class="gallery-grid">
+        {retrospectivePhotos.map((_, index) => <ShowcasePhoto index={index} />)}
+      </div>
+    </section>
+    <section id="coverage" class="retrospective-coverage" aria-labelledby="coverage-title">
+      <div class="wrap section">
+        <p class="eyebrow">In the news & on social</p>
+        <h2 id="coverage-title">The showcase, <em>shared.</em></h2>
+        <ShowcaseCoverage />
+      </div>
+    </section>
+  </article>
+</Layout>
+<style>
+  .gallery-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px; margin-top: 32px; align-items: start; }
+  .gallery-grid :global(figure) { grid-column: span 2; align-self: start; }
+  .gallery-grid :global(figure:nth-child(-n+2)) { grid-column: span 3; }
+  @media(max-width: 760px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-grid :global(figure), .gallery-grid :global(figure:nth-child(-n+2)) { grid-column: auto; width: 100%; max-width: 560px; } }
+  h1 { max-width: 16ch; font-size: clamp(2.7rem, 7vw, 7rem); }
+  .lead { max-width: 55ch; line-height: 1.7; }
+  .retrospective-reading { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.4fr); gap: clamp(32px, 7vw, 100px); align-items: start; }
+  .retrospective-stat { padding-top: 12px; }
+  .retrospective-stat strong { display: block; font-size: clamp(5rem, 12vw, 10rem); line-height: 1; letter-spacing: -.07em; color: var(--ct-blue); }
+  .retrospective-stat span { display: block; font-size: 1.4rem; margin-top: 16px; }
+  .retrospective-stat p { line-height: 1.7; }
+  .retrospective-prose { max-width: 65ch; }
+  .retrospective-prose h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .retrospective-prose h2:not(:first-child) { margin-top: 56px; }
+  .retrospective-prose p { font-size: 1.1rem; line-height: 1.8; }
+  .retrospective-prose a:not(.button) { color: var(--ct-blue); text-underline-offset: 4px; }
+  .retrospective-coverage { background: var(--ct-lemon); color: var(--ct-ink); scroll-margin-top: 8rem; }
+  #coverage-title { margin-bottom: 32px; }
+  #coverage-title em { color: var(--ct-blue); }
+  @media (max-width: 760px) { .retrospective-reading { grid-template-columns: 1fr; } }
+</style>

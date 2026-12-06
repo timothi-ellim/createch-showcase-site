@@ -1,0 +1,32 @@
+---
+import { retrospective } from '../data/retrospective';
+import ArrowIcon from './ArrowIcon.astro';
+---
+<section class="retrospective-summary light-section" aria-labelledby="retrospective-heading">
+  <div class="wrap section retrospective-grid">
+    <div>
+      <p class="eyebrow">Looking back · the first showcase</p>
+      <h2 id="retrospective-heading">A first showcase<br /><em>full of conversation.</em></h2>
+      <p class="retrospective-lead">{retrospective.summary}</p>
+      <a class="button dark" href="/retrospective/">Read the retrospective <ArrowIcon /></a>
+    </div>
+    <div class="attendance-card">
+      <p class="attendance-number">{retrospective.attendees}</p>
+      <h3>Attendees. Ideas shared.</h3>
+      <p>Including academics from DMU and the University of Leicester, and local artists.</p>
+      <p class="small">Attendance reported by the organisers. A weekday showcase centred on research exchange.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .retrospective-summary { background: #f7f4ee; }
+  .retrospective-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 80px); align-items: center; }
+  h2 { font-size: clamp(2rem, 4.8vw, 4.5rem); }
+  h2 em { color: var(--ct-blue); }
+  .retrospective-lead { font-size: 1.2rem; line-height: 1.7; max-width: 54ch; margin-block: 28px; }
+  .attendance-card { padding: clamp(24px, 4vw, 48px); border: 1px solid var(--ct-ink); background: var(--ct-lemon); box-shadow: 8px 8px 0 var(--ct-blue); }
+  .attendance-number { margin: 0; font-size: clamp(5rem, 10vw, 9rem); line-height: 1; letter-spacing: -.07em; }
+  h3 { margin-block: 20px; font-size: 1.5rem; }
+  .attendance-card p:not(.attendance-number) { line-height: 1.6; }
+  @media (max-width: 760px) { .retrospective-grid { grid-template-columns: 1fr; } }
+</style>
