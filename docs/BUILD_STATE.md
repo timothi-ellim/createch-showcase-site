@@ -1,5 +1,31 @@
 # Build state
 
+## Redesigned retrospective verified live — 7 December 2026
+
+Published the reviewed photographic retrospective under the user's explicit approval.
+Release 45 is Verified live / Last verified release in the organiser UI.
+Source: 4ebb8376a0e21ec348ffc61786db3a4617a1ca54.
+Release: 8423d117-441c-48d7-9984-b1acd7ded1eb.
+Manifest: 2ed09fa9a25420bc8df331cfa255664b594c291822b558cff0a0e5fa3e92a3a2.
+Job: d298063b-747d-43c3-a5ae-9faf8d4262db.
+Successful GitHub run: https://github.com/timothi-ellim/createch-showcase-site/actions/runs/47827127910 (2m24s).
+Exact manifest comparison against Release 44 changed only releaseId/sourceCommit;
+all 12 approved projects, event, policies, hours and exclusions remain unchanged.
+The user renewed the expired organiser browser session; the existing workflow was
+manually dispatched with the approved job ID using gh workflow run portal-worker.yml.
+No credential, permission or service configuration changes were made.
+
+Live verification: Node HTTP assertions passed for retrospective and homepage (200),
+all five article photos (200 image responses), new title, story/coverage anchors,
+43-attendee and 12-project figures, both reel URLs, and absence of noindex/preview.
+Content revision remains 15b3bcd923b835d7741fbebb4e500085d8c4cb193bf279a56271fcad976f3b4c.
+The first verifier counted footer images too; scoping the check to the retrospective
+article corrected the test and confirmed five photos. Chrome reload and screenshot
+confirmed the new photographic opening on the canonical live URL. No new playback,
+mobile, screen-reader or accessibility claim beyond the prior preview checks.
+Case-study package unchanged. Next: no remaining publication task for this batch.
+
+
 ## Photographic retrospective redesign preview — 7 December 2026
 
 Implemented the user's accepted recommendations in the existing public-source
