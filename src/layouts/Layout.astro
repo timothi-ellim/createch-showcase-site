@@ -47,7 +47,7 @@ const {
 } = Astro.props;
 const path = Astro.url.pathname;
 const livingIntro = !privatePage && path !== '/' && path !== '/explore/' &&
-  path !== '/programme/' && !path.startsWith('/projects/');
+  path !== '/programme/' && path !== '/retrospective/' && !path.startsWith('/projects/');
 const indexable = !isPreview && !privatePage && !noIndex;
 const canonicalUrl =
   !isPreview && !privatePage && event.publicSiteUrl
@@ -151,7 +151,7 @@ const analyticsTag =
     <SiteHeader />
     {analyticsChoice && <AnalyticsChoice preview={isPreview} />}
     <main id="main" tabindex="-1" data-living-page={livingIntro || undefined}>
-      {!privatePage && retrospective.completed && (
+      {!privatePage && retrospective.completed && path !== '/retrospective/' && (
         <aside class="archive-notice" aria-label="Showcase archive">
           <div class="wrap"><strong>The showcase has concluded.</strong>{' '}
             Held on {event.dateLabel} at {event.venue.name}, {event.venue.city}.{' '}

@@ -1,5 +1,43 @@
 # Build state
 
+## Photographic retrospective redesign preview — 7 December 2026
+
+Implemented the user's accepted recommendations in the existing public-source
+worktree and mirrored the scoped change into the private workspace. Changed only
+src/pages/retrospective.astro and src/layouts/Layout.astro, plus this build record.
+The page opens with “The work sparked conversation”, compact shared date/venue,
+the approved group photograph and a smaller installation image. Phone layouts
+place the group photograph directly after the headline. Five existing DMU photos
+are interleaved across Encounter / Explore / Exchange sections with original
+source credits. Attendance remains 43 total, with twelve projects as supporting
+facts. “Explore the day” and “Watch the films” link to the story and coverage.
+The self-linking archive notice is suppressed only on /retrospective/; generic
+living-intro animation is also excluded there in the production-source layout.
+Existing global pause/reduced-motion infrastructure and the Instagram embeds remain.
+No new dependencies, generated photos, participant edits or case-study changes.
+
+Validation in the public-source worktree using bundled Node 24.22.1:
+- `node node_modules/astro/bin/astro.mjs check`: 263 files; zero errors/warnings/hints.
+- `astro build --mode exhibition-preview` using the retained approved-public
+  snapshot: 42 pages, passed. Final CSS follow-up rebuilt successfully.
+- `node --test tests/editorial/discovery.test.ts`: 3 passed, including a synthetic
+  production-mode build verifying metadata, analytics CSP and indexability.
+- CUA in-app browser actual viewport readback at 320/390/768/1440: no horizontal
+  overflow; headline/group photograph inspected at desktop and 390px. All five
+  images loaded when brought into view, the virtual-world image remained within
+  its native width, and both opening links reached the correct anchors via Enter.
+  Pause/resume controls worked. No new automated accessibility, screen-reader,
+  real-device, zoom or Instagram-playback claim for this batch.
+- `git diff --check`: passed.
+
+Preview: http://127.0.0.1:4189/retrospective/ (loopback, labelled noindex preview).
+Server uses the existing public-only preview script and production CSP. This preview
+uses the retained October approved snapshot for surrounding project pages, not a
+fresh Release 44 export; final publication must retain the current live manifest.
+Live release remains 44, source b663d68; no new production deployment or push.
+Next: user review and explicit publication instruction for this redesigned batch.
+
+
 ## Homepage and retrospective verified live — 6 December 2026
 
 Published https://createch-showcase.pages.dev/ and /retrospective/ under the user's
